@@ -9,29 +9,23 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/limoonsdev"><img src="https://img.shields.io/badge/Version-v4.0-22c55e?style=for-the-badge&logo=semver" alt="Version v4.0" /></a>
+  <a href="https://github.com/VoidNfcs/VoidPT"><img src="https://img.shields.io/badge/Version-v4.0-22c55e?style=for-the-badge&logo=semver" alt="Version v4.0" /></a>
   <a href="https://github.com/limoonsdev"><img src="https://img.shields.io/badge/Built%20by-limoonsdev-22d3ee?style=for-the-badge&logo=github" alt="Built by limoonsdev" /></a>
   <a href="https://github.com/ShadowySphinX"><img src="https://img.shields.io/badge/Original-Avatar%20%28ShadowySphinX%29-22d3ee?style=for-the-badge&logo=github" alt="Original by Avatar (ShadowySphinX)" /></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge" alt="MIT license" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/l1m00ns/OpenCode-Unlimited/releases"><img src="https://img.shields.io/badge/Build-VoidPT.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Build VoidPT.exe" /></a>
-  <a href="https://github.com/l1m00ns/OpenCode-Unlimited/releases"><img src="https://img.shields.io/badge/Release-v4.0.0-22c55e?style=for-the-badge&logo=github" alt="Release v4.0.0" /></a>
+  <a href="https://github.com/VoidNfcs/VoidPT"><img src="https://img.shields.io/badge/Build-VoidPT.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Build VoidPT.exe" /></a>
+  <a href="https://github.com/VoidNfcs/VoidPT"><img src="https://img.shields.io/badge/Release-v4.0.0-22c55e?style=for-the-badge&logo=github" alt="Release v4.0.0" /></a>
 </p>
 
-> **Keep the credits.** UI, packaging and desktop shell by
+> **Keep the credits.** Terminal interface, packaging and rebrand by
 > [limoonsdev](https://github.com/limoonsdev). The original Opencode Unlimited
 > architecture is by [Avatar (ShadowySphinX)](https://github.com/ShadowySphinX)
-> and remains MIT licensed. VoidPT is a rebranded build that preserves these credits.
+> and remains MIT licensed. VoidPT is a credited derivative.
 
-A desktop control center that keeps **OpenCode Desktop** and **OpenCode CLI** working past the free-tier limit. It rotates the egress identity, repairs dropped routes, and resumes the running session automatically.
-
-<p align="center">
-  <img src="assets/ui-preview.png" alt="VoidPT v4.0 control center" />
-</p>
-
-The v4.0 interface wraps the proven VoidPT engine in a modern Next.js dashboard: a custom frameless window, a live health readout, one-click routing changes, worker controls, log tailing, and a guided **Get Started** flow that installs anything missing on the PC.
+VoidPT is a **terminal-only (CLI + TUI)** background guard that keeps OpenCode working past the free-tier limit. It rotates the egress identity, repairs dropped routes, and resumes the running session automatically. There is **no web dashboard, no browser UI, no tray icon, and no GUI runtime dependency** — everything is controlled from the terminal.
 
 OpenCode's free-tier limits are applied to the inbound public IP address (`/64` prefix on IPv6, `/32` on IPv4). The rotator changes that address and clears the matching client-side lockout.
 
@@ -40,124 +34,72 @@ This tool monitors OpenCode logs for quota and rate-limit errors, cycles the act
 ---
 
 ## Table of Contents
-1. [What's New in v4.0](#whats-new-in-v40)
-2. [What's New in v3.0](#whats-new-in-v30)
-3. [Prerequisites & Downloads](#prerequisites--downloads-what-you-need)
-4. [Quick Start (Windows)](#quick-start-windows)
+1. [Features](#features)
+2. [Prerequisites & Downloads](#prerequisites--downloads)
+3. [Quick Start (Windows)](#quick-start-windows)
+4. [Background Daemon (CLI/TUI only)](#background-daemon-clitui-only)
 5. [Terminal Control Center (CLI + TUI)](#terminal-control-center-cli--tui)
 6. [Recommended Settings for Every Method](#recommended-settings-for-every-method)
 7. [How Limit Reset Works on Existing Chats](#how-limit-reset-works-on-existing-chats)
-8. [Troubleshooting Playbook ("What to do when something happens")](#troubleshooting-playbook-what-to-do-when-something-happens)
+8. [Troubleshooting Playbook](#troubleshooting-playbook)
 9. [Routing Architecture](#routing-architecture)
 10. [Linux Setup (Headless & VPS)](#linux-setup-headless--vps)
 11. [Building from Source](#building-from-source)
 
 ---
 
-## What's New in v4.0
+## Features
 
-* **New desktop interface (Next.js 15 + React 19):**
-  * Frameless, dark, rounded window with a custom titlebar, native drag, snap-layout support, double-click maximize, edge resizing and win11 rounded corners.
-  * Seven organized screens: **Overview**, **Routing & egress**, **Protection**, **Diagnostics**, **Live logs**, **Setup & maintenance**, and **About**.
-  * Live health banner, identity cards, rotation history, edge pool status, chain checks, and a real-time log tail with per-component tabs.
-* **Guided onboarding:** the **Get Started** flow detects what is installed and can automatically deploy the desktop runtime, install the OpenCode CLI (official installer), install Cloudflare WARP (winget), and wire the workers, PATH shims and desktop proxy. Completion is remembered, and the same steps are available any time under **Setup & maintenance**.
-* **Single branded executable:** `build_exe.ps1` compiles the Next.js export into `web/out`, then packs the UI, Python backend and worker scripts into **`VoidPT.exe`** with the branded icon and version metadata.
-* **Terminal control center (CLI + TUI):** `src/ouc_cli.py` exposes the same control center from a terminal - either as a full-screen ANSI dashboard or as scriptable subcommands with `--json` output. It reuses the `AvatarControlApi` backend and needs no pywebview, Node.js or psutil. The Windows installer adds the `VoidPT` command; `build_cli.ps1` packages it as a standalone `VoidPT.exe`.
-* **Background daemon (CLI/TUI only):** run `VoidPT background` to keep the auto-repair watcher alive as a headless daemon, then use `VoidPT background status|stop` or the **Protection** page in the TUI. No tray icon or web dashboard is used.
-* **Window controls backed by Win32:** the in-app titlebar drives minimize, maximize/restore, close and native drag; the frameless window keeps a proper resize border and monitor-aware maximize bounds.
-* **State calls are non-blocking:** Tor status uses a stale-while-revalidate cache, so the dashboard stays responsive even when Tor is stopped.
-* **Preserved engine:** WARP `/64` rotation, Tor circuits, custom proxy pools, clean endpoints, strict mode, kill switch, auto-repair, auto-resume, Desktop proxy wiring, logs and diagnostics all continue to work as before.
+* **Terminal control center (CLI + TUI):** `VoidPT` opens a full-screen ANSI TUI, or you can run scriptable subcommands with `--json` output. No browser, Electron, WebView2, Node.js, or Python GUI packages are needed.
+* **Background daemon (CLI/TUI only):** `VoidPT background` keeps the auto-repair watcher alive as a headless daemon. Manage it with `VoidPT background status|stop|run` or from the TUI **Protection** page.
+* **Free-wall auto-fix & auto-resume:** when the free limit returns, VoidPT keeps rotating on the normal cooldown and auto-continues the chat instead of pausing until 00:00 UTC.
+* **Honest IP rotation:** a hop only counts when the public IPv6 address changes. Failed hops back off instead of reconnecting WARP every 75 seconds.
+* **Auto-repair:** watches the route and safely starts/restarts workers, reconnects WARP, repairs the tunnel, or re-rolls the edge. It never changes your selected mode, clears chats, or deletes the WARP registration.
+* **Multiple egress modes:** Cloudflare WARP `/64` rotation, clean WireGuard endpoints, Tor circuits, and custom SOCKS5/HTTP proxy pools.
+* **Strict mode & firewall kill-switch:** optionally fail closed when the tunnel is unavailable.
+* **Existing chat unlock:** clears client-side rate-limit lockout keys without touching chat history or sessions.
+* **Cross-platform:** Windows installer plus a headless Linux/VPS setup script.
 
 ---
 
-## What's New in v3.0
-
-* **Long responses survive flaky edges (Windows):**
-  * Fixed a relay bug where the proxy's buffered header reader could swallow the first TLS bytes after `CONNECT`, leaving the tunnel waiting for a response that had already arrived.
-  * The relay is now unbuffered, enables `TCP_NODELAY` and TCP keepalive on both sockets, and drains the client briefly when the upstream sends FIN. Windows closes with FIN instead of turning a completed response into an `ECONNRESET`.
-  * Mid-stream resets are recorded as `stream_reset` and counted separately from connection failures when the client was still waiting for data. A response that already completed before the server sent RST is not counted. The Proxy tab and health panel now distinguish "the route never came up" from "a live stream was cut".
-  * A pinned Cloudflare edge that cuts two live streams within five minutes is retired for new connections. Existing streams are left alone.
-  * If WARP reconnects with a new local IPv6 while a request is connecting, the proxy detects the stale bind (`WinError 10049` / `EADDRNOTAVAIL`) and retries once with the fresh address instead of failing every edge.
-  * WARP tunnel repair is deferred while another proxy tunnel is active, so a repair cannot kill a response that is still generating. The failed request gets one quick retry first.
-* **Connection Recovery & Diagnostics:**
-  * The local proxy fails over to another Cloudflare edge instead of stalling on one dead address.
-  * A dropped WARP tunnel or proxy route is recorded, repaired, and surfaced in the dashboard instead of returning an empty `503`.
-  * **Auto-Repair** is on by default and only performs safe actions: start or restart a stopped proxy, reconnect WARP, repair the tunnel, or re-roll the edge. It never changes the selected mode, clears chats, restarts OpenCode, or deletes the WARP registration, and it respects workers you deliberately disabled.
-  * The **Proxy** log tab shows edge failover, `stream_reset`, direct fallback, and tunnel repair events.
-  * A local `EPIPE: broken pipe` from OpenCode's own console pipe is no longer reported as an upstream network error.
-  * Standard mode still permits a direct fallback so OpenCode stays usable; the health panel labels it **Using a direct connection** and offers a one-click repair. This now also applies to `opencode.ai` traffic in TUN mode, which previously changed the route without recording it.
-* **Honest IP rotation (new):**
-  * A hop only counts when the **public** IPv6 address changes. The WARP adapter keeps its old IPv6 when the tunnel stops carrying traffic, so the old check could report a successful rotation while requests were really leaving over IPv4. Users then saw "rotated" followed by the same free-limit error, which looks like the method was patched.
-  * `hop_once` checks that WARP is connected before rotating, and a hop that cannot be confirmed waits 10 minutes instead of reconnecting the tunnel every 75 seconds.
-  * If two confirmed new IPv6 addresses still hit the free wall, the allowance is not following the IP. Auto-fix keeps rotating on the normal cooldown and auto-continues the chat after each fresh address instead of pausing until 00:00 UTC. Press **Try now** to force another address immediately.
-* **WARP Keeper Stability:**
-  * A connected tunnel is left alone unless the selected WARP scope changed; the keeper repairs disconnected or error states.
-  * Routine repairs renew the WireGuard session keys instead of deleting the device registration.
-  * In-flight `Connecting` / `Reconnecting` states get a longer grace period before a repair starts.
-  * Non-destructive key rotation (`tunnel rotate-keys`) is used for quota rotation.
-* **Linux Lane Fixed:**
-  * Linux now runs the same hardened Python HTTP CONNECT proxy as Windows, on an ephemeral loopback port. Bun/OpenCode ignores `socks5://` proxy variables, so pointing `HTTPS_PROXY` at WARP's SOCKS listener was never enough.
-  * The installer deploys `ouc_common.py`, `zen_proxy.py`, `proxy_chain.py`, and `tor_manager.py` to `$DEST/python`, and `zen-lane.sh` wires the launched OpenCode process to that proxy. There is no dead `41987` fallback on Linux.
-  * Isolated proxy mode remains the installer default. `OUC_WARP_MODE=warp` is the explicit opt-in for full TUN.
-  * Rotation pauses the keeper with a pause file plus a service stop/start, so a keeper tick cannot reconnect WARP underneath a rotation.
-  * `VoidPT-doctor` now checks the Python proxy modules, WARP port `40000`, resolved iptables paths, both services, the shim, and stale pause files.
-* **Install/Repair on non-English Windows:**
-  * The `.cmd` shims are written as UTF-8 with `chcp 65001` when the Windows profile path contains non-ASCII characters. Previously the app stopped with `UnicodeEncodeError: 'ascii' codec can't encode characters ...` on those systems.
-  * ASCII-only paths keep the previous plain shims and do not touch the console code page.
-* **Existing Chat Auto-Unlock & History Preservation:**
-  * Removes client-side rate limit lockouts (`free-limit`, `go-upsell`) from `%APPDATA%\ai.opencode.desktop\drafts.sqlite` after a successful rotation.
-  * Leaves the chat history and session tables untouched.
-  * Reloads the Desktop window and sends `continue` when the window can be focused safely; otherwise it falls back to a CLI resume.
-* **Detached Desktop Launching:**
-  * OpenCode Desktop now launches as an independent detached process (`os.startfile`), so it stays open even if the launcher or terminal is closed.
-
----
-
-## Prerequisites & Downloads (What You Need)
-
-The v4.0 **Get Started** flow can install the first two items for you. Install them manually only if automatic setup is blocked by policy, an offline network, or a missing `winget`.
+## Prerequisites & Downloads
 
 | Component | Purpose | Requirement | Official Link |
 | :--- | :--- | :---: | :--- |
-| **OpenCode (Desktop or CLI)** | The AI coding assistant | **Required** (auto-install supported) | [Download OpenCode](https://opencode.ai/) or [GitHub Releases](https://github.com/opencode-ai/opencode) |
-| **Cloudflare WARP** | Egress IPv6 `/64` provider | **Required** for WARP modes (auto-install supported) | [Download Cloudflare WARP (1.1.1.1)](https://one.one.one.one/) |
-| **Microsoft WebView2 Runtime** | Powers the modern dashboard UI | **Pre-installed** on Win 10/11 | [WebView2 Evergreen Bootstrapper](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) |
-| **Python 3.10+** | Only needed if running from source | Optional (binary is standalone) | [Download Python](https://www.python.org/downloads/) |
-| **Node.js 20+** | Only needed to rebuild the interface | Optional (binary is standalone) | [Download Node.js](https://nodejs.org/) |
-| **Tor Expert Bundle** | Decentralized IP circuit rotation | Optional (for Tor mode) | [Tor Project Downloads](https://www.torproject.org/download/tor/) *(or use in-app 1-click download)* |
-| **xdotool** | Linux window focus & reload | Optional (Linux GUI users) | `sudo apt install xdotool` / `sudo dnf install xdotool` |
+| **OpenCode** | The AI coding assistant | **Required** | [Download OpenCode](https://opencode.ai/) |
+| **Cloudflare WARP** | Egress IPv6 `/64` provider | **Required** for WARP modes | [Download Cloudflare WARP (1.1.1.1)](https://one.one.one.one/) |
+| **Python 3.10+** | Only needed if running from source or building | Optional (binary is standalone) | [Download Python](https://www.python.org/downloads/) |
+| **Tor Expert Bundle** | Decentralized IP circuit rotation | Optional (for Tor mode) | [Tor Project Downloads](https://www.torproject.org/download/tor/) |
+
+> You do **not** need Node.js, a browser, WebView2, or any desktop UI runtime to run VoidPT.
 
 ---
 
 ## Quick Start (Windows)
 
-> You do **not** need Python or Node.js to run the released app. Everything is bundled into one standalone executable.
+> You do **not** need Python to run the released executable.
 
-1. **Download & Run:**
-   * Build **`VoidPT.exe`** with `powershell -ExecutionPolicy Bypass -File .\build_cli.ps1`, or run `python src\ouc_cli.py` from the repository.
-   * Optional integrity check: SHA-256 `418E0D1866B48CA1FE224263585398B226821D0302A581B8EF6F9484F635EF13`.
-   * Double-click to launch the control center.
-2. **Get started:**
-   * On first launch, press **Get started**. The app checks for OpenCode, Cloudflare WARP, the desktop runtime, and the protection services, and installs or deploys whatever is missing.
-   * Choose **Skip setup** to go straight to the dashboard and install items later from **Setup & maintenance**.
-3. **Verify Protection Controls (left panel):**
-   * Ensure these switches are **ON** (they are on by default):
-     * **WARP Keeper:** ON
-     * **Zen Guard:** ON
-     * **OpenCode Desktop proxy:** ON
-     * **Auto-resume on bypass:** ON (continues the session after a rotation)
-4. **Use OpenCode Normally:**
-   * Open OpenCode Desktop or run `opencode` in your command prompt/terminal.
-   * Work normally. When you hit a free-tier rate limit, the app rotates the egress address and tries to resume the session, which avoids waiting for the quota timer.
+1. **Install or run:**
+   * Run `install.bat` (or `powershell -ExecutionPolicy Bypass -File .\install.ps1`) to deploy scripts, shims, scheduled tasks, and PATH wiring.
+   * Or build **`VoidPT.exe`** with `powershell -ExecutionPolicy Bypass -File .\build_cli.ps1`, or run `python src\ouc_cli.py` from the repository.
+2. **Open the terminal control center:**
+   * In a new terminal, run `VoidPT`.
+   * Press `?` inside the TUI for key help, or run `VoidPT doctor` for a full health check.
+3. **Verify protection controls:**
+   * Ensure **WARP Keeper**, **Zen Guard**, **Auto-Resume**, and **Auto-Repair** are ON (they are on by default).
+   * Use the TUI **Protection** page or commands such as `VoidPT worker keeper on`, `VoidPT auto-resume on`, and `VoidPT auto-repair on`.
+4. **Use OpenCode normally:**
+   * Run `opencode` in your terminal.
+   * Work normally. When you hit a free-tier rate limit, VoidPT rotates the egress address and tries to resume the session, which avoids waiting for the quota timer.
 
 ---
 
 ## Background Daemon (CLI/TUI only)
 
-VoidPT can keep its auto-repair watcher alive in the background without a GUI, tray icon or web server. Everything is controlled from the CLI/TUI.
+VoidPT keeps its auto-repair watcher alive in the background without a GUI, tray icon, or web server. Everything is controlled from the CLI/TUI.
 
 * **What it does:** runs the headless `AvatarControlApi` auto-repair loop (watches the route and repairs it when it drops) as a detached process. No window, no browser, no dashboard.
-* **Logon auto-start:** `autostart on` (or **Install / repair all**) registers `VoidPT-App` alongside the Keeper and Guard tasks, so the daemon starts with Windows.
+* **Logon auto-start:** `VoidPT autostart on` (or `VoidPT install`) registers `VoidPT-App` alongside the Keeper and Guard tasks, so the daemon starts with Windows.
 * **Start / stop manually:**
 
 ```powershell
@@ -174,7 +116,7 @@ VoidPT background run             # run in the foreground (for task schedulers/d
 
 ## Terminal Control Center (CLI + TUI)
 
-The CLI is a first-class companion to the desktop window. It drives the exact same backend controller (`AvatarControlApi`) and speaks plain text, ANSI color, and JSON.
+VoidPT is terminal-first. The CLI drives the backend controller (`AvatarControlApi`) and speaks plain text, ANSI color, and JSON.
 
 ### Launching it
 
@@ -183,11 +125,10 @@ The CLI is a first-class companion to the desktop window. It drives the exact sa
 | Installed Windows command (added by `install.ps1`) | `VoidPT` |
 | From the repository (no install needed) | `python src\ouc_cli.py` |
 | Standalone console executable (`build_cli.ps1`) | `VoidPT.exe` |
-| Optional desktop executable | `VoidPT-Desktop.exe --cli [command]` or `VoidPT-Desktop.exe --tui` |
 
-Run with no arguments in an interactive terminal to open the dashboard. When stdin/stdout is redirected (pipes, CI, scripts) it prints the status report instead, so `VoidPT > status.txt` never hangs waiting for keys.
+Run with no arguments in an interactive terminal to open the TUI. When stdin/stdout is redirected (pipes, CI, scripts) it prints the status report instead, so `VoidPT > status.txt` never hangs waiting for keys.
 
-### Interactive dashboard (TUI)
+### Interactive TUI
 
 ```
 ┌ Overview ┬ Routing ┬ Protection ┬ Diagnostics ┬ Logs ┬ Setup ┐
@@ -202,11 +143,12 @@ Run with no arguments in an interactive terminal to open the dashboard. When std
 * **Logs page:** `1`–`4` or `←`/`→` pick guard/keeper/opencode/proxy, `↑`/`↓`/`PgUp`/`Home` scroll back, `End` (or `g`/`G`) jump to live tail.
 * **Modals:** prompt = type + `Enter` (`Ctrl+U` clears, `Esc` cancels); confirm = `Y`/`Enter` or `N`/`Esc`; pager/help = `↑`/`↓`/`PgUp`/`PgDn`/`Home`/`End`, close with `Esc`/`Enter`.
 
-Use `--no-color` for a plain monochrome dashboard and `--page routing` (or any page name) to open directly on a tab.
+Use `--no-color` for a plain monochrome TUI and `--page routing` (or any page name) to open directly on a tab.
 
 ### Scriptable subcommands
 
 ```text
+VoidPT tui                     open the interactive full-screen TUI
 VoidPT status                  health, connection, protection, rotation report
 VoidPT status --json           full machine-readable state (exit 1 when unhealthy)
 VoidPT status --wait 5         wait up to 5s for pending probes before printing
@@ -214,7 +156,7 @@ VoidPT status --no-color       plain text for logs and tickets
 VoidPT watch -i 2              live plain-text status refresh (no full screen)
 VoidPT hop                     rotate the egress identity now (alias: rotate)
 VoidPT mode warp|tor|custom|clean
-VoidPT mode custom --proxy 127.0.0.1:7890,10.0.0.2:1080 --type http
+VoidPT mode custom --proxy 127.0.0.1:7890 --type http
 VoidPT scope tun|isolated      set the WARP scope
 VoidPT warp status|connect|disconnect|repair
 VoidPT tor status|on|off|rotate
@@ -230,18 +172,17 @@ VoidPT firewall on|off
 VoidPT strict on|off
 VoidPT auto-resume on|off
 VoidPT auto-repair on|off
-VoidPT desktop-proxy on|off
 VoidPT service restart
-VoidPT launch desktop|cli
+VoidPT launch cli
 VoidPT background [start|stop|status|run]
-VoidPT deep-reset [-y]        clear caches + client lockouts, then rotate
+VoidPT deep-reset [-y]         clear caches + client lockouts, then rotate
 VoidPT clear-blacklist
 VoidPT setup [core|opencode|warp|configure]
 VoidPT install                install or repair the full runtime (alias: repair)
 VoidPT uninstall -y
 VoidPT logs [guard|keeper|opencode|proxy|all] [-n 80] [-f]
-VoidPT doctor                full WARP/keeper/guard/shim health check
-VoidPT about                 credits and quick reference
+VoidPT doctor                 full WARP/keeper/guard/shim health check
+VoidPT about                  credits and quick reference
 VoidPT version
 ```
 
@@ -256,47 +197,47 @@ VoidPT version
 powershell -ExecutionPolicy Bypass -File .\build_cli.ps1
 ```
 
-This produces `VoidPT.exe` in the project root (and refreshes the installed copy's `bin\` folder when `%LOCALAPPDATA%\VoidPT` exists). It is a console build with no webview, Node.js or Next.js dependency; the optional desktop `VoidPT-Desktop.exe` also keeps working with the new `--cli` / `--tui` flags.
+This produces `VoidPT.exe` in the project root (and refreshes the installed copy's `bin\` folder when `%LOCALAPPDATA%\VoidPT` exists). It is a console build with no browser, WebView2, Node.js, or GUI runtime dependency.
 
 ---
 
 ## Recommended Settings for Every Method
 
-Select the method that best matches your network environment:
+Select the method that best matches your network environment. All settings can be changed from the TUI **Routing** / **Protection** pages or with the CLI commands below.
 
 ### Method 1: Cloudflare WARP (Default)
 * **Best for:** General use with IPv6 `/64` rotation.
-* **Recommended Settings:**
-  * **Scope (Windows):** `Full System TUN` (keeps the WARP adapter active; recommended if App-Only mode shows no adapter).
-  * **Scope (Linux / VPS):** `App Only (Isolated)` on port `40000` (leaves the system's normal routing and SSH access in place).
-  * **Protocol:** `WireGuard` (MASQUE uses UDP 443, which some ISPs throttle or block).
-  * **Switches:** Turn ON **WARP Keeper**, **Zen Guard**, **Auto-Resume**, and **Auto-Repair**.
-  * **Strict mode:** Leave it OFF for normal use. It is only for users who prefer a failed request over a direct fallback.
+* **Recommended settings:**
+  * **Mode:** `VoidPT mode warp`
+  * **Scope (Windows):** `VoidPT scope tun` (full system TUN; recommended if isolated mode shows no adapter)
+  * **Scope (Linux / VPS):** `VoidPT scope isolated` (WARP isolated SOCKS listener on `127.0.0.1:40000`, leaves SSH/normal routing intact)
+  * **Protocol:** WireGuard (MASQUE uses UDP 443, which some ISPs throttle or block)
+  * **Switches:** `VoidPT worker keeper on`, `VoidPT worker guard on`, `VoidPT auto-resume on`, `VoidPT auto-repair on`
+  * **Strict mode:** `VoidPT strict off` for normal use; enable only if you prefer a failed request over a direct fallback.
 
 ### Method 2: Clean WireGuard Endpoints (Best for ISP Throttling / Restricted Countries)
-* **Best for:** Users in Russia, Iran, China, or university/corporate networks where Cloudflare's default Anycast IPs are throttled or blocked (`CF_HAPPY_EYEBALLS_MITM_FAILURE`).
-* **Recommended Settings:**
-  1. Open the dashboard and click the **Clean Endpoint** tab.
-  2. Click **Ping Test** (benchmarks the built-in Anycast endpoint list).
-  3. Select the node with the lowest ping (e.g. `162.159.192.1:2408` or port `500` / `4500`).
-  4. Click **Apply Endpoint**. WireGuard connects to the selected endpoint.
+* **Best for:** Networks where Cloudflare's default Anycast IPs are throttled or blocked (`CF_HAPPY_EYEBALLS_MITM_FAILURE`).
+* **Recommended settings:**
+  1. `VoidPT mode clean`
+  2. `VoidPT endpoint test` — benchmark the built-in Anycast endpoint list.
+  3. `VoidPT endpoint apply 162.159.192.1:2408` (or another responsive endpoint/port).
+  4. Or run `VoidPT endpoint heal` to benchmark and apply the fastest responsive endpoint automatically.
 
 ### Method 3: Tor Network (Best for Strict Censorship & Maximum Privacy)
-* **Best for:** Users whose networks completely block UDP / WireGuard traffic, or who require decentralized exit nodes.
-* **Recommended Settings:**
-  1. Click the **Tor Network** tab on the dashboard.
-  2. Click **Start Tor Daemon** (launches an isolated portable Tor daemon on `127.0.0.1:9050` with control port `9051`).
-  3. If you already run **Tor Browser**, the app automatically hooks into port `9150`.
-  4. On rate limits, a `SIGNAL NEWNYM` command requests a new circuit and waits for a different IPv4 exit address.
+* **Best for:** Networks that block UDP/WireGuard or require decentralized exit nodes.
+* **Recommended settings:**
+  1. `VoidPT tor on` — starts an isolated portable Tor daemon on `127.0.0.1:9050` with control port `9051`.
+  2. If you already run Tor Browser, VoidPT automatically hooks into port `9150`.
+  3. `VoidPT mode tor`
+  4. On rate limits, `VoidPT hop` requests a new circuit (`SIGNAL NEWNYM`) and waits for a different IPv4 exit address.
 
 ### Method 4: Custom Proxy Pool (Clash / V2Ray / Xray / sing-box / Residential)
-* **Best for:** Users with established proxy subscriptions or local proxy clients.
-* **Recommended Settings:**
-  1. Click the **Custom Proxy** tab.
-  2. Paste your local proxy address (e.g. `127.0.0.1:7890` or `127.0.0.1:10808`).
-  3. Format supported: Single address or multi-line pool (separated by newlines, commas, or semicolons).
-  4. Choose protocol: **SOCKS5** or **HTTP**.
-  5. On a rate limit, the guard switches to the next pool node and verifies its exit IP before reporting success.
+* **Best for:** Existing proxy subscriptions or local proxy clients.
+* **Recommended settings:**
+  1. `VoidPT proxy set 127.0.0.1:7890 --type http` (or `--type socks5`).
+  2. For a pool, pass a comma/semicolon-separated list: `VoidPT proxy set "127.0.0.1:7890,127.0.0.1:10808" --type socks5`.
+  3. `VoidPT mode custom`
+  4. `VoidPT proxy rotate` switches to the next working node and verifies its exit IP.
 
 ---
 
@@ -320,65 +261,62 @@ A common concern is whether rotating limits requires starting a brand-new chat. 
 +------------------------------------+
 ```
 
-1. **Server-Side Quota (IP-Based):** OpenCode's backend applies free-tier limits to the incoming public IP address, and the allowance is shared across the free models. Rotating the IPv6 `/64` presents a different address, which is the behavior the rotator relies on. The check now uses the address seen from outside, not the local WARP adapter. If WARP cannot carry IPv6, requests leave over IPv4 or a direct route and no amount of `/64` rotation changes the server-side bucket. The dashboard reports that case instead of claiming success.
-2. **Client-Side Lockout Removal:** When OpenCode Desktop hits a rate limit, the local Electron app writes a lockout timestamp into `%APPDATA%\ai.opencode.desktop\drafts.sqlite` (`state` table). Zen Guard deletes this key (`DELETE FROM state WHERE key IN ('free-limit', 'go-upsell')`).
+1. **Server-Side Quota (IP-Based):** OpenCode's backend applies free-tier limits to the incoming public IP address, and the allowance is shared across the free models. Rotating the IPv6 `/64` presents a different address, which is the behavior the rotator relies on. The check uses the address seen from outside, not the local WARP adapter. If WARP cannot carry IPv6, requests leave over IPv4 or a direct route and no amount of `/64` rotation changes the server-side bucket. `VoidPT status` reports that case instead of claiming success.
+2. **Client-Side Lockout Removal:** When OpenCode hits a rate limit, the local Electron app writes a lockout timestamp into `%APPDATA%\ai.opencode.desktop\drafts.sqlite` (`state` table). Zen Guard deletes this key (`DELETE FROM state WHERE key IN ('free-limit', 'go-upsell')`).
 3. **History Preservation:** The reset only touches those lockout keys. Chat history, system prompts, code blocks, and context in the `document` and `session_v2` tables are left unchanged.
-4. **Window Reload & Resume:** The app reloads OpenCode Desktop, which refreshes the view and clears the banner, then sends `continue{ENTER}`. If the window cannot be focused safely, it falls back to a CLI resume.
+4. **Resume:** VoidPT reloads the active OpenCode session and sends `continue{ENTER}` when it can be focused safely; otherwise it falls back to a CLI resume (`opencode run --continue "continue"`).
 
 ---
 
-## Troubleshooting Playbook ("What to do when something happens")
+## Troubleshooting Playbook
 
 ### 1. What to do when you hit a rate limit wall
-* **Automatic Behavior:** With Zen Guard and Auto-Resume on, the guard rotates the egress address, clears the client lockout, and attempts to resume the session. A rotation usually completes within a minute.
-* **If the limit comes back on a confirmed new address:** the free allowance is not following your IP. After two confirmed new IPv6 addresses, auto-fix keeps rotating on the normal cooldown and automatically sends `continue` to the chat after each fresh address instead of pausing until 00:00 UTC. You can still use another provider (`/connect`), subscribe to OpenCode Go, or press **Try now** to force another address immediately.
-* **Manual Override:** To rotate now, click the hop button on the dashboard. Its label follows the active mode: **Rotate /64 Now (Hop)** for WARP, **Rotate Circuit (Hop)** for Tor, and **Rotate Proxy (Hop)** for a custom pool.
+* **Automatic behavior:** With Zen Guard and Auto-Resume on, the guard rotates the egress address, clears the client lockout, and attempts to resume the session. A rotation usually completes within a minute.
+* **If the limit comes back on a confirmed new address:** the free allowance is not following your IP. After two confirmed new IPv6 addresses, auto-fix keeps rotating on the normal cooldown and automatically sends `continue` to the chat after each fresh address instead of pausing until 00:00 UTC. You can still use another provider (`/connect`), subscribe to OpenCode Go, or run `VoidPT hop` to force another address immediately.
+* **Manual override:** `VoidPT hop` rotates now. In the TUI, press `h`.
 
-### 2. What to do if OpenCode shows "You've reached your free usage limit" banner in an existing chat
-* **Cause:** The client-side Electron app is still holding the lockout timestamp in `drafts.sqlite`.
-* **Fix:** Click **Deep Reset** on the dashboard, or press `Ctrl+R` in OpenCode Desktop. This usually clears the banner and unlocks the input bar.
+### 2. What to do if OpenCode shows "You've reached your free usage limit" in an existing chat
+* **Cause:** The client app is still holding the lockout timestamp in `drafts.sqlite`.
+* **Fix:** Run `VoidPT deep-reset` (or `VoidPT deep-reset -y` in scripts), or press `Ctrl+R` in OpenCode. This clears the banner and unlocks the input bar.
 
 ### 3. What to do if you get `Connection lost while reading the response: ECONNRESET`
 * **What it means:** OpenCode had already received part of a response when the TCP stream ended abruptly. Common causes are a Cloudflare edge recycling a long-lived connection, an ISP or WARP path reset, or the provider closing an idle stream. It is not automatically a quota error, and it does not prove that WARP is down.
-* **What v3.0 changed:**
-  1. The proxy no longer buffers bytes past the `CONNECT` header. That bug could leave the TLS tunnel half-open until the client timed out or reset.
-  2. Both sockets use TCP keepalive and `TCP_NODELAY`, and the proxy drains the client briefly when the upstream sends FIN. This makes Windows close with FIN instead of RST.
-  3. A reset after response bytes started, while the client was still waiting for data, is logged as `stream_reset` (not `reset`) and counted in `stream_resets_5m`. A completed response that ends with a server RST after the client closed is not counted.
-  4. If the same pinned edge cuts two live streams within five minutes, new connections move to another edge. The current stream is not force-killed.
-  5. Tunnel repair waits while another proxy tunnel is active, so a repair cannot tear down a response that is still generating.
+* **Mitigations built in:**
+  1. The proxy does not buffer bytes past `CONNECT`, and uses TCP keepalive + `TCP_NODELAY`.
+  2. Mid-stream resets are logged as `stream_reset` and counted separately from connection failures.
+  3. A pinned Cloudflare edge that cuts two live streams within five minutes is retired for new connections.
+  4. WARP tunnel repair is deferred while another proxy tunnel is active, so a repair cannot kill a response that is still generating.
 * **If it keeps happening:**
-  1. Open the **Proxy** tab. `stream_reset` lines on different edges point at the provider or the local network; repeated lines on one edge are what the reroll handles.
-  2. Press **Rotate route** (or **Re-roll**) to move to a fresh exit. In Tor mode, restart the circuit instead.
-  3. Keep **Auto-Repair** on. It retires a repeatedly failing edge without changing your selected mode.
-  4. Do not delete the WARP registration for this error. If WARP itself is disconnected, use **Fix WARP (Reset Keys)**.
-  5. If you use Full TUN, make sure no third-party VPN is bound to the same Wintun adapter. If you use App-Only mode, confirm `127.0.0.1:40000` is listening.
-* **Honest limit:** a single reset can still come from the provider side. v3.0 makes it visible and recovers the route; it cannot make a remote server keep a stream open indefinitely.
+  1. Run `VoidPT logs proxy -f` and inspect recent events.
+  2. Run `VoidPT edge reroll` or `VoidPT hop` to move to a fresh exit.
+  3. Keep Auto-Repair on: `VoidPT auto-repair on`.
+  4. Do not delete the WARP registration. If WARP itself is disconnected, run `VoidPT warp repair`.
+  5. If you use Full TUN, make sure no third-party VPN is bound to the same Wintun adapter. If you use isolated mode, confirm `127.0.0.1:40000` is listening.
 
 ### 3.1 What to do if OpenCode returns `503 Service Unavailable`
 * **Cause:** The selected Cloudflare edge or WARP tunnel stopped answering. A stale edge, ISP UDP drop, or a proxy that is not running can all produce a 503.
 * **Fix:**
-  1. Open the **Proxy** log tab and check the last event.
-  2. Press **Fix WARP (Reset Keys)** if the tunnel is down, or **Re-roll** if only the edge is failing.
-  3. Leave **Auto-Repair** on. It retries safe fixes with cooldowns instead of looping.
-  4. If the health panel says **Using a direct connection**, the app kept OpenCode online through a fallback; press **Repair route** to put it back on your selected egress.
+  1. Run `VoidPT logs proxy -n 40` and check the last events.
+  2. Run `VoidPT warp repair` if the tunnel is down, or `VoidPT edge reroll` if only the edge is failing.
+  3. Leave Auto-Repair on. It retries safe fixes with cooldowns instead of looping.
+  4. Run `VoidPT fix` to apply every recommended fix for the current state.
 
 ### 4. What to do if WARP keeps reconnecting or looping (`Connecting...`)
 * **Cause:** ISP UDP packet drops or corrupt local WireGuard keys.
 * **Fix:**
-  1. Click **Fix WARP (Reset Keys)** on the dashboard. This rotates cryptographic keys without deleting your device identity.
-  2. Switch to the **Clean Endpoint** tab, run a **Ping Test**, and click **Apply Endpoint** to bind to a reliable IP/port (e.g. port `2408` or `500`).
+  1. Run `VoidPT warp repair`. This rotates cryptographic keys without deleting your device identity.
+  2. Run `VoidPT endpoint test`, then `VoidPT endpoint heal` (or `VoidPT endpoint apply <ip:port>`) to bind to a reliable IP/port such as `162.159.192.1:2408` or port `500`.
 
 ### 5. What to do if WARP shows "Network: unstable"
-* **Notice:** Cloudflare WARP can report `Network: unstable` when latency is high or during initial packet bursts. It does not necessarily mean your internet is down.
-* In v3.0, the app treats "unstable" as healthy traffic. Do not disconnect or delete your registration.
+* **Notice:** Cloudflare WARP can report `Network: unstable` when latency is high or during initial packet bursts. It does not necessarily mean your internet is down. VoidPT treats "unstable" as healthy traffic. Do not disconnect or delete your registration.
 
 ### 6. What to do if you get `CF_HAPPY_EYEBALLS_MITM_FAILURE`
 * **Cause:** MASQUE protocol (UDP 443) blocked by ISP or stale Anycast routing.
-* **Fix:** Click **Fix WARP (Reset Keys)** on the dashboard. The app automatically locks the tunnel into WireGuard mode, which bypasses MASQUE MITM checks.
+* **Fix:** Run `VoidPT warp repair` (or `VoidPT mode warp` / reinstall with `VoidPT install`) to lock the tunnel into WireGuard mode, which bypasses MASQUE MITM checks.
 
 ### 7. What to do if port 42914 or 41987 is already in use
 * **Cause:** OpenCode's managed service (42914) or this proxy (41987) did not release its socket, usually after a forced shutdown.
-* **Fix:** Click **Fix Port Conflict** on the dashboard. The app stops and restarts the OpenCode service through its own CLI, then re-wires and verifies the local proxy.
+* **Fix:** Run `VoidPT fix fix_port` (or `VoidPT fix`). The app stops and restarts the OpenCode service through its own CLI, then re-wires and verifies the local proxy.
 
 ### 8. Windows SmartScreen or antivirus warning
 * **Cause:** PyInstaller one-file executables are occasionally flagged by heuristics or reputation checks. This is more common for unsigned binaries.
@@ -390,9 +328,9 @@ A common concern is whether rotating limits requires starting a brand-new chat. 
 ## Routing Architecture
 
 ```
-[ OpenCode Desktop / CLI ]
+[ OpenCode CLI / TUI ]
             |
-            v  HTTP / HTTPS via service.json
+            v  HTTP / HTTPS via service.json or lane env
 [ 127.0.0.1:41987  Zen Proxy (TCP keepalive, edge failover) ]
             |
    +--------+------------------------------------------------------+
@@ -421,11 +359,11 @@ bash install.sh
 * **Where things go:** state and workers live in `${XDG_DATA_HOME:-$HOME/.local/share}/VoidPT`; the `opencode` shim goes to `${XDG_BIN_HOME:-$HOME/.local/bin}`. The installer deploys the lane proxy modules to `$DEST/python`.
 * **Lane proxy:** `zen-lane.sh` starts `zen_proxy.py` on an ephemeral loopback port and exports `HTTP_PROXY`, `HTTPS_PROXY`, and `ALL_PROXY` to it for the launched OpenCode process. This is required because Bun/OpenCode ignores `socks5://` proxy variables. The lane fails closed if the proxy cannot start; it does not fall back to a dead `41987`.
 * **WARP mode:** the installer pins both units to `OUC_WARP_MODE=proxy`, WARP's isolated SOCKS listener on `127.0.0.1:40000`. This keeps SSH and normal host routing intact. Full TUN is an explicit opt-in: set `OUC_WARP_MODE=warp` in the keeper and guard units, then restart them.
-* **Systemd Daemons:** Installs `VoidPT-keeper.service` (root) and `VoidPT-guard.service` (user). The installer enables lingering where possible so the user guard survives logout on a headless VPS.
-* **Cloud VPS Safe:** Adds firewall rules that allow SSH (port 22 and custom ports) and keeps WARP in isolated proxy mode so the system's normal routing stays in place.
+* **Systemd daemons:** installs `VoidPT-keeper.service` (root) and `VoidPT-guard.service` (user). The installer enables lingering where possible so the user guard survives logout on a headless VPS.
+* **Cloud VPS safe:** adds firewall rules that allow SSH (port 22 and custom ports) and keeps WARP in isolated proxy mode so the system's normal routing stays in place.
 * **Sudoers:** only the exact commands used by the workers are passwordless: `warp-cli`, `systemctl stop/start VoidPT-keeper`, and the resolved `iptables` / `ip6tables` list checks. The guard never falls back to interactive `sudo`, which would hang without a TTY.
 * **Rotation:** the guard writes `$DEST/keeper.pause`, stops the keeper, rotates, then removes the pause file and starts the keeper. A keeper tick cannot reconnect WARP in the middle of a rotation.
-* **Existing Chat Unlock:** Clears the lockout keys from `~/.config/ai.opencode.desktop/drafts.sqlite` and runs `nohup opencode run --continue "continue" &` after a successful rotation.
+* **Existing chat unlock:** clears the lockout keys from `~/.config/ai.opencode.desktop/drafts.sqlite` and runs `nohup opencode run --continue "continue" &` after a successful rotation.
 
 ### If something fails on Linux
 * Run `VoidPT-doctor`. It checks the lane proxy import from `$DEST/python`, WARP port `40000`, the kill-switch (TUN only), both services, the shim, and stale pause files.
@@ -438,37 +376,22 @@ bash install.sh
 
 ## Building from Source
 
-Requirements: Python 3.10+, Node.js 20+, and the packages in `requirements.txt`.
+Requirements: Python 3.10+ and the packages in `requirements.txt`. No Node.js or GUI packages are required.
 
 ```powershell
-cd OpenCodeBypassV2
 python -m pip install -r requirements.txt
-cd web
-npm ci
-cd ..
-```
-
-To compile the standalone Windows executable:
-```powershell
-powershell -ExecutionPolicy Bypass -File .\build_exe.ps1
-```
-
-To compile the standalone terminal control center (no Node.js or webview needed):
-```powershell
 powershell -ExecutionPolicy Bypass -File .\build_cli.ps1
 ```
 
-The `build_exe.ps1` script builds the Next.js interface into `web/out`, embeds it together with the Python backend and worker scripts, adds the branded `voidpt.ico` icon and 4.0.0 version metadata, and publishes **`VoidPT-Desktop.exe`** to the project root (plus the installed copy when `%LOCALAPPDATA%\VoidPT` exists). Re-run it with `-SkipWeb` to repackage an existing `web/out` without rebuilding the interface. `build_cli.ps1` packages `src/ouc_cli.py`, the backend and worker scripts into the console executable **`VoidPT.exe`** (use `-SkipPublish` to keep it in the staging folder only).
+`build_cli.ps1` packages `src/ouc_cli.py`, the backend and worker scripts into the console executable **`VoidPT.exe`** with the branded `voidpt.ico` icon and 4.0.0 version metadata (use `-SkipPublish` to keep it in the staging folder only). It publishes to the project root and refreshes the installed copy when `%LOCALAPPDATA%\VoidPT` exists.
 
 The build disables UPX and uses a retrying file swap so an open executable produces a clear error instead of a Windows `WinError 5`. To sign the result, set `OUC_SIGN_PFX` and `OUC_SIGN_PASSWORD` (or `OUC_SIGN_THUMBPRINT`) before building; `signtool.exe` must be on `PATH`.
-
-> `build_multi_exe.ps1` is the legacy packaging script and is kept only for reference. Use `build_exe.ps1` for the optional v4.0 desktop interface.
 
 ---
 
 ## Author & Credits
 
-- **v4.0 interface, packaging and branding:** [limoonsdev](https://github.com/limoonsdev).
+- **VoidPT terminal interface, packaging and branding:** [limoonsdev](https://github.com/limoonsdev).
 - **Original project, engine and architecture:** **[Avatar (ShadowySphinX)](https://github.com/ShadowySphinX)** — [Opencode-Unlimited-Limit-Bypass](https://github.com/ShadowySphinX/Opencode-Unlimited-Limit-Bypass-).
 - This build preserves the original author's MIT copyright notice and credits them in the app's **About** screen. The original project asks users not to rebrand and launch it as their own; this interface is an explicit, credited derivative.
 
@@ -476,4 +399,4 @@ The build disables UPX and uses a retrying file swap so an open executable produ
 
 ## License
 
-MIT License. Copyright (c) 2026 Avatar (ShadowySphinX). v4.0 interface additions copyright (c) 2026 limoonsdev.
+MIT License. Copyright (c) 2026 Avatar (ShadowySphinX). VoidPT interface additions copyright (c) 2026 limoonsdev.

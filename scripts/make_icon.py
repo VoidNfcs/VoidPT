@@ -9,8 +9,6 @@ Outputs:
     assets/logo-256.png         256 px preview for README/GitHub
     src/assets/voidpt_preview.png  1024 px preview used by the project
     src/assets/voidpt.ico        multi-size Windows application icon
-    web/app/icon.png            Next.js app icon
-    web/app/favicon.ico         browser favicon
 """
 
 from __future__ import annotations
@@ -23,14 +21,11 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 SRC_ASSETS = ROOT / "src" / "assets"
-WEB_APP = ROOT / "web" / "app"
 
 LOGO = ASSETS / "logo.png"
 LOGO_256 = ASSETS / "logo-256.png"
 PREVIEW = SRC_ASSETS / "voidpt_preview.png"
 ICON = SRC_ASSETS / "voidpt.ico"
-WEB_ICON = WEB_APP / "icon.png"
-WEB_FAVICON = WEB_APP / "favicon.ico"
 
 S = 1024
 SS = 2
@@ -299,7 +294,7 @@ def main() -> None:
     master = tile.resize((S, S), Image.Resampling.LANCZOS)
     preview_256 = master.resize((256, 256), Image.Resampling.LANCZOS)
 
-    for directory in (ASSETS, SRC_ASSETS, WEB_APP):
+    for directory in (ASSETS, SRC_ASSETS):
         directory.mkdir(parents=True, exist_ok=True)
 
     master.save(LOGO)
@@ -310,22 +305,11 @@ def main() -> None:
         format="ICO",
         sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
     )
-    preview_256.save(WEB_ICON)
-
-    # A slightly smaller favicon keeps the tabs sharp at 16-48 px.
-    favicon = master.resize((64, 64), Image.Resampling.LANCZOS)
-    favicon.save(
-        WEB_FAVICON,
-        format="ICO",
-        sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64)],
-    )
 
     print(f"Wrote {LOGO} ({LOGO.stat().st_size} bytes)")
     print(f"Wrote {LOGO_256} ({LOGO_256.stat().st_size} bytes)")
     print(f"Wrote {PREVIEW} ({PREVIEW.stat().st_size} bytes)")
     print(f"Wrote {ICON} ({ICON.stat().st_size} bytes)")
-    print(f"Wrote {WEB_ICON} ({WEB_ICON.stat().st_size} bytes)")
-    print(f"Wrote {WEB_FAVICON} ({WEB_FAVICON.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":

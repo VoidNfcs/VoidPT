@@ -6,7 +6,7 @@
 .DESCRIPTION
     Packs the Python backend, worker scripts and the ANSI dashboard from
     src/ouc_cli.py into one console executable using PyInstaller. It does not
-    need Node.js, pywebview, pythonnet or the Next.js interface: the CLI reuses
+    need a browser, pywebview, pythonnet or a Next.js interface: the CLI reuses
     the same AvatarControlApi backend as the desktop app.
 
 .PARAMETER SkipPublish

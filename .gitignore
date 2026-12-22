@@ -1,4 +1,4 @@
-# VoidPT v4.0.0
+# VoidPT v4.0
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -10,13 +10,6 @@ dist/
 *.spec
 *.exe.new
 *.exe~RF*.TMP
-
-# Next.js interface
-web/node_modules/
-web/.next/
-web/out/
-web/next-env.d.ts
-web/tsconfig.tsbuildinfo
 
 # Test caches
 .pytest_cache/
@@ -31,6 +24,3 @@ Desktop.ini
 .vscode/
 .idea/
 *.swp
-
-# Deprecated single-purpose binary
-OpencodeUnlimited-Avatar.exe
