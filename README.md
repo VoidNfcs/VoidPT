@@ -16,8 +16,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VoidNfcs/VoidPT"><img src="https://img.shields.io/badge/Build-VoidPT.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Build VoidPT.exe" /></a>
-  <a href="https://github.com/VoidNfcs/VoidPT"><img src="https://img.shields.io/badge/Release-v4.0.0-22c55e?style=for-the-badge&logo=github" alt="Release v4.0.0" /></a>
+  <a href="https://github.com/VoidNfcs/VoidPT/releases/latest"><img src="https://img.shields.io/badge/Build-VoidPT.exe-6366f1?style=for-the-badge&logo=windows&logoColor=white" alt="Build VoidPT.exe" /></a>
+  <a href="https://github.com/VoidNfcs/VoidPT/releases/tag/v4.0.0"><img src="https://img.shields.io/badge/Release-v4.0.0-22c55e?style=for-the-badge&logo=github" alt="Release v4.0.0" /></a>
 </p>
 
 > **Keep the credits.** Terminal interface, packaging and rebrand by
