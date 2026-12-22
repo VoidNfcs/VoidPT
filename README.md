@@ -27,6 +27,10 @@
 
 VoidPT is a **terminal-only (CLI + TUI)** background guard that keeps OpenCode working past the free-tier limit. It rotates the egress identity, repairs dropped routes, and resumes the running session automatically. There is **no web dashboard, no browser UI, no tray icon, and no GUI runtime dependency** — everything is controlled from the terminal.
 
+<p align="center">
+  <img src="assets/tui-preview.png" alt="VoidPT TUI screenshot" />
+</p>
+
 OpenCode's free-tier limits are applied to the inbound public IP address (`/64` prefix on IPv6, `/32` on IPv4). The rotator changes that address and clears the matching client-side lockout.
 
 This tool monitors OpenCode logs for quota and rate-limit errors, cycles the active identity (fresh IPv6 `/64`, Tor circuit, or proxy pool node), and tries to continue the running session without starting a new chat.
